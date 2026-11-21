@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lábia Tímida</title>
+  <meta name="description" content="A lábia de cachorro, versão pra quem trava. Manda o print da conversa e recebe respostas no seu jeito.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐢</text></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="pagina">
+    <header class="topo">
+      <div class="logo" aria-hidden="true">🐢</div>
+      <h1>Lábia Tímida</h1>
+      <p class="subtitulo">A lábia de cachorro, versão pra quem trava. Manda o print e recebe respostas no <strong>seu</strong> jeito, da mais segura à mais corajosa.</p>
+    </header>
+
+    <p id="banner-demo" class="banner-demo" hidden>Modo demo: as respostas são sempre o mesmo exemplo e não leem o seu print.</p>
+
+    <form id="form" novalidate>
+      <section class="passo">
+        <h2><span class="num">1</span> Manda o print da conversa</h2>
+        <label id="dropzone" class="dropzone" for="arquivos">
+          <span class="dropzone-icone" aria-hidden="true">📲</span>
+          <span class="dropzone-texto">Toque pra escolher, arraste ou cole (Ctrl+V)</span>
+          <span class="dropzone-dica">Até 4 prints, em ordem. Suas mensagens são as da direita.</span>
+        </label>
+        <input type="file" id="arquivos" accept="image/*" multiple hidden>
+        <ul id="miniaturas" class="miniaturas" aria-label="Prints escolhidos"></ul>
+        <button type="button" id="usar-exemplo" class="link">Sem print agora? Usa um de exemplo</button>
+        <details class="colar-texto">
+          <summary>Prefiro colar o texto da conversa</summary>
+          <textarea id="conversa-texto" rows="5" placeholder="Bia: e vc faz o que da vida?&#10;Eu: ..."></textarea>
+        </details>
+      </section>
+
+      <section class="passo">
+        <h2><span class="num">2</span> O que você quer agora?</h2>
+        <div class="chips" role="radiogroup" aria-label="Objetivo">
+          <label class="chip"><input type="radio" name="objetivo" value="continuar"> Só continuar o papo</label>
+          <label class="chip"><input type="radio" name="objetivo" value="chamar_pra_sair"> Chamar pra sair</label>
+          <label class="chip"><input type="radio" name="objetivo" value="reviver"> Reviver conversa parada</label>
+          <label class="chip"><input type="radio" name="objetivo" value="nao_sei" checked> Não sei, me ajuda</label>
+        </div>
+      </section>
+
+      <section class="passo">
+        <h2><span class="num">3</span> Algum contexto? <small>(opcional)</small></h2>
+        <textarea id="contexto" rows="3" maxlength="1000" placeholder="ex: a gente se conheceu na facul, ela curte rock, eu sou péssimo com emoji"></textarea>
+      </section>
+
+      <button type="submit" id="enviar" class="botao-principal">Me ajuda a responder</button>
+      <p id="erro" class="erro" role="alert" hidden></p>
+    </form>
+
+    <div id="carregando" class="carregando" hidden aria-live="polite">
+      <div class="bolinhas" aria-hidden="true"><span></span><span></span><span></span></div>
+      <p id="carregando-msg">Lendo o clima da conversa…</p>
+    </div>
+
+    <main id="resultado" class="resultado" hidden aria-live="polite">
+      <p id="alerta" class="alerta" hidden></p>
+
+      <article class="card clima">
+        <h2>Clima da conversa</h2>
+        <div class="termometro" aria-hidden="true">
+          <div class="termometro-barra"><span id="termometro-marcador" class="termometro-marcador"></span></div>
+          <div class="termometro-legenda"><span>gelado</span><span>morno</span><span>quente</span><span>pegando fogo</span></div>
+        </div>
+        <p id="clima-temperatura" class="clima-temperatura"></p>
+        <p id="clima-resumo"></p>
+        <ul id="clima-sinais" class="sinais"></ul>
+      </article>
+
+      <p id="seu-jeito" class="seu-jeito"></p>
+
+      <h2 class="titulo-respostas">Escolhe seu nível de coragem</h2>
+      <div id="respostas" class="respostas"></div>
+
+      <article id="ponte" class="card ponte">
+        <h2>Ponte pro encontro</h2>
+        <p id="ponte-momento" class="ponte-momento"></p>
+        <p id="ponte-dica"></p>
+        <div id="ponte-convite-bloco" class="ponte-convite">
+          <textarea id="ponte-convite" class="texto-editavel" rows="2" aria-label="Sugestão de convite"></textarea>
+          <button type="button" class="copiar" data-copiar="ponte-convite">Copiar</button>
+        </div>
+      </article>
+
+      <p id="respira" class="respira"></p>
+
+      <button type="button" id="de-novo" class="botao-secundario">Analisar outra conversa</button>
+    </main>
+
+    <footer class="rodape">
+      <p>É um copiloto, não piloto automático: mexe no texto até ficar com a sua cara antes de mandar.</p>
+      <p>Os prints vão pra API do Claude só pra gerar as sugestões e não ficam guardados aqui.</p>
+    </footer>
+  </div>
+  <script src="app.js" type="module"></script>
+</body>
+</html>
