@@ -21,12 +21,12 @@
     <form id="form" novalidate>
       <section class="passo">
         <h2><span class="num">1</span> Manda o print da conversa</h2>
-        <label id="dropzone" class="dropzone" for="arquivos">
+        <div id="dropzone" class="dropzone">
+          <input type="file" id="arquivos" class="arquivo-real" accept="image/*" multiple aria-label="Escolher prints da conversa">
           <span class="dropzone-icone" aria-hidden="true">📲</span>
           <span class="dropzone-texto">Toque pra escolher, arraste ou cole (Ctrl+V)</span>
           <span class="dropzone-dica">Até 4 prints, em ordem. Suas mensagens são as da direita.</span>
-        </label>
-        <input type="file" id="arquivos" accept="image/*" multiple hidden>
+        </div>
         <ul id="miniaturas" class="miniaturas" aria-label="Prints escolhidos"></ul>
         <button type="button" id="usar-exemplo" class="link">Sem print agora? Usa um de exemplo</button>
         <details class="colar-texto">

@@ -65,7 +65,13 @@ const dropzone = $("dropzone");
 dropzone.addEventListener("drop", (e) => adicionarArquivos(e.dataTransfer.files));
 
 document.addEventListener("paste", (e) => {
-  const arquivos = [...(e.clipboardData?.files ?? [])].filter((f) => f.type.startsWith("image/"));
+  const dt = e.clipboardData;
+  const daLista = [...(dt?.files ?? [])];
+  const dosItens = [...(dt?.items ?? [])]
+    .filter((it) => it.kind === "file")
+    .map((it) => it.getAsFile())
+    .filter(Boolean);
+  const arquivos = (daLista.length ? daLista : dosItens).filter((f) => f.type.startsWith("image/"));
   if (arquivos.length) {
     e.preventDefault();
     adicionarArquivos(arquivos);
