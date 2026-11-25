@@ -3,7 +3,7 @@ import { fileURLToPath } from "node:url";
 import express, { type ErrorRequestHandler } from "express";
 import { PedidoSchema } from "./schema.ts";
 import { ErroLabia, MODELO, gerarSugestoes } from "./labia.ts";
-import { LEITURA_DEMO } from "./demo.ts";
+import { LEITURAS_DEMO } from "./demo.ts";
 
 const aqui = path.dirname(fileURLToPath(import.meta.url));
 const PASTA_PUBLICA = path.join(aqui, "..", "public");
@@ -34,7 +34,7 @@ export function criarApp({ demo, atrasoDemoMs = 1200 }: OpcoesApp) {
 
     if (demo) {
       await new Promise((r) => setTimeout(r, atrasoDemoMs));
-      res.json({ demo: true, leitura: LEITURA_DEMO });
+      res.json({ demo: true, leitura: LEITURAS_DEMO[pedido.tom] });
       return;
     }
 

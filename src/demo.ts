@@ -1,10 +1,10 @@
-import type { Leitura } from "./schema.ts";
+import type { Leitura, Tom } from "./schema.ts";
 
 /**
- * Resposta fixa usada no modo demo (`npm run demo`), pra testar a interface sem chave da API.
- * Ela corresponde ao print de exemplo em exemplos/conversa-exemplo.png.
+ * Respostas fixas usadas no modo demo (`npm run demo`), pra testar a interface sem chave da API.
+ * Uma por tom, todas correspondendo ao print de exemplo em exemplos/conversa-exemplo.png.
  */
-export const LEITURA_DEMO: Leitura = {
+const NATURAL: Leitura = {
   entendi_o_print: true,
   clima: {
     temperatura: "quente",
@@ -18,6 +18,7 @@ export const LEITURA_DEMO: Leitura = {
     ],
   },
   seu_jeito: "Você escreve curtinho, tudo minúsculo, usa \"kkk\" e não usa emoji. Mantive assim.",
+  sobre_o_tom: "",
   respostas: [
     {
       nivel: "casco",
@@ -42,4 +43,69 @@ export const LEITURA_DEMO: Leitura = {
   },
   respira: "Ela tá te fazendo pergunta. Isso é convite pra você falar de você, não prova.",
   alerta: null,
+};
+
+const ENTRELINHAS: Leitura = {
+  ...NATURAL,
+  sobre_o_tom:
+    "Dá pra flertar nas entrelinhas: ela já tá te zoando e puxando assunto, então uma provocação leve combina.",
+  respostas: [
+    {
+      nivel: "casco",
+      texto: "kkkk [o que você faz]. mas pelo visto minha vida tá precisando de mais festival e pastel gourmet",
+      por_que: "Responde e dá a entender que topa entrar no mundo dela, sem dizer nada demais.",
+    },
+    {
+      nivel: "passinho",
+      texto: "kkk [o que você faz]. mas tô achando que vc é perigosa, fica aí recomendando pecado pros outros",
+      por_que: "Provocação carinhosa sobre ela, não sobre o pastel. O interesse fica no subtexto e dá pra dizer que é zoeira.",
+    },
+    {
+      nivel: "coragem",
+      texto: "kkk [o que você faz]. mas assim, se for pra cometer esse pecado eu só vou com guia",
+      por_que: "É um convite disfarçado: ela entende se quiser entender, e dá pra levar na brincadeira se não quiser.",
+    },
+  ],
+  ponte_pro_encontro: {
+    momento: "agora",
+    dica: "Dá pra chamar sem chamar: um convite em tom de brincadeira deixa a porta aberta pra ela entrar se quiser.",
+    convite: "se tiver festival no fim de semana me avisa, preciso de alguém experiente nesse pecado kkk",
+  },
+  respira: "Se ela não pegar a indireta, tudo bem: era brincadeira e o papo segue normal.",
+};
+
+const FLERTE: Leitura = {
+  ...NATURAL,
+  sobre_o_tom:
+    "O clima aguenta flerte aberto: ela tá engajada, rindo e perguntando de você. Só não despeja tudo de uma vez.",
+  respostas: [
+    {
+      nivel: "casco",
+      texto: "kkk [o que você faz]. mas sinceramente conversar com vc tá mais divertido que qualquer festival",
+      por_que: "Diz com todas as letras que você curte falar com ela, sem exagero e sem pedir nada em troca.",
+    },
+    {
+      nivel: "passinho",
+      texto: "kkk [o que você faz]. e confesso que fico rindo das suas mensagens aqui, o que é meio vergonhoso",
+      por_que:
+        "Admitir uma vergonhinha é charmoso e combina com tímido: é sincero e deixa ela à vontade pra responder no mesmo tom.",
+    },
+    {
+      nivel: "coragem",
+      texto: "kkk [o que você faz]. mas sendo bem sincero: quero ir nesse festival, mas quero mais ainda ir com vc",
+      por_que: "Deixa o interesse e o convite claros. Ela tem liberdade pra responder, e você para de ficar adivinhando.",
+    },
+  ],
+  ponte_pro_encontro: {
+    momento: "agora",
+    dica: "Com flerte aberto, o convite pode ser direto. O gancho do festival deixa tudo leve.",
+    convite: "bora no próximo festival? vc escolhe o pastel e eu pago, justo né kkk",
+  },
+  respira: "Mostrar interesse não é se expor demais. Se ela não entrar no flerte, você ainda tem uma conversa boa.",
+};
+
+export const LEITURAS_DEMO: Record<Tom, Leitura> = {
+  natural: NATURAL,
+  entrelinhas: ENTRELINHAS,
+  flerte: FLERTE,
 };

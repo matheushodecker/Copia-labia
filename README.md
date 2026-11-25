@@ -6,6 +6,7 @@ Você manda o print da conversa com o crush e recebe:
 
 - **Clima da conversa**: um termômetro (gelado → pegando fogo) com os sinais que o app viu no print.
 - **Três respostas em níveis de coragem**: 🐢 no casco, 👣 um passinho, 🔥 coragem. Todas escritas imitando o **seu** jeito de escrever, e cada uma com um "por quê".
+- **Tom à sua escolha**: natural, **flerte nas entrelinhas** (o interesse fica no subtexto e dá pra dizer que era brincadeira) ou **flerte** aberto (interesse claro, com leveza). O app também diz se o clima da conversa comporta o tom e baixa a intensidade se não comportar.
 - **Ponte pro encontro**: se já é hora de chamar pra sair, com um convite leve e com saída fácil.
 - **Respira**: uma frase curta pra baixar a ansiedade.
 

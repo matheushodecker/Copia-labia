@@ -23,6 +23,12 @@ const MOMENTOS = {
   ainda_nao: "🌱 Por enquanto, só conversa",
 };
 
+const TONS = {
+  natural: { nome: "natural", dica: "Segue o clima da conversa, sem forçar." },
+  entrelinhas: { nome: "flerte nas entrelinhas", dica: "O interesse fica no subtexto. Se não colar, dá pra dizer que era brincadeira." },
+  flerte: { nome: "flerte", dica: "Deixa claro que você tá a fim, com leveza e sem pressão." },
+};
+
 const MENSAGENS_CARREGANDO = [
   "Lendo o clima da conversa…",
   "Reparando no seu jeito de escrever…",
@@ -150,6 +156,12 @@ function desenharMiniaturas() {
   );
 }
 
+document.querySelectorAll('input[name="tom"]').forEach((radio) =>
+  radio.addEventListener("change", () => {
+    $("dica-tom").textContent = (TONS[radio.value] ?? TONS.natural).dica;
+  }),
+);
+
 // ---------- Envio ----------
 
 $("form").addEventListener("submit", async (e) => {
@@ -162,10 +174,12 @@ $("form").addEventListener("submit", async (e) => {
     return;
   }
 
+  const dadosForm = new FormData($("form"));
   const pedido = {
     imagens: prints.map((p) => p.dataUrl),
     conversaTexto,
-    objetivo: new FormData($("form")).get("objetivo") ?? "nao_sei",
+    objetivo: dadosForm.get("objetivo") ?? "nao_sei",
+    tom: dadosForm.get("tom") ?? "natural",
     contexto: $("contexto").value,
   };
 
@@ -178,7 +192,7 @@ $("form").addEventListener("submit", async (e) => {
     });
     const dados = await resp.json().catch(() => ({}));
     if (!resp.ok) throw new Error(dados.erro ?? "Deu ruim. Tenta de novo.");
-    mostrarResultado(dados.leitura);
+    mostrarResultado(dados.leitura, pedido.tom);
   } catch (erro) {
     mostrarErro(erro instanceof TypeError ? "Sem conexão com o servidor." : erro.message);
   } finally {
@@ -214,7 +228,7 @@ function mostrarCarregando() {
 
 // ---------- Resultado ----------
 
-function mostrarResultado(leitura) {
+function mostrarResultado(leitura, tom) {
   const alerta = leitura.alerta?.trim();
   $("alerta").hidden = !alerta && leitura.entendi_o_print;
   $("alerta").textContent = alerta || (!leitura.entendi_o_print ? "Não consegui ler bem a conversa nesse print." : "");
@@ -228,6 +242,12 @@ function mostrarResultado(leitura) {
   requestAnimationFrame(() => requestAnimationFrame(() => { marcador.style.left = `${temp.pos}%`; }));
 
   $("seu-jeito").replaceChildren(el("strong", { textContent: "Seu jeito: " }), document.createTextNode(leitura.seu_jeito));
+
+  const t = TONS[tom] ? tom : "natural";
+  $("tom-linha").hidden = t === "natural";
+  $("tom-pill").textContent = `tom: ${TONS[t].nome}`;
+  $("sobre-tom").textContent = leitura.sobre_o_tom ?? "";
+  $("sobre-tom").hidden = !leitura.sobre_o_tom;
 
   $("respostas").replaceChildren(...leitura.respostas.map(cartaoResposta));
 

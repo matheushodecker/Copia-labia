@@ -9,8 +9,10 @@ export const NIVEIS = ["casco", "passinho", "coragem"] as const;
 export const TEMPERATURAS = ["gelado", "morno", "quente", "pegando_fogo"] as const;
 export const MOMENTOS = ["agora", "em_breve", "ainda_nao"] as const;
 export const OBJETIVOS = ["continuar", "chamar_pra_sair", "reviver", "nao_sei"] as const;
+export const TONS = ["natural", "entrelinhas", "flerte"] as const;
 
 export type Objetivo = (typeof OBJETIVOS)[number];
+export type Tom = (typeof TONS)[number];
 
 export const RespostaSugeridaSchema = z.object({
   nivel: z
@@ -32,6 +34,9 @@ export const LeituraSchema = z.object({
   seu_jeito: z
     .string()
     .describe("Como o usuário escreve (tamanho, gírias, emoji, pontuação), observado nas mensagens dele"),
+  sobre_o_tom: z
+    .string()
+    .describe("Uma frase sobre como o tom pedido cabe na conversa agora. String vazia se o tom for natural"),
   respostas: z
     .array(RespostaSugeridaSchema)
     .describe("Exatamente 3 respostas, uma por nível, na ordem casco, passinho, coragem"),
@@ -60,6 +65,7 @@ export const PedidoSchema = z
       .default([]),
     conversaTexto: z.string().max(20_000).default(""),
     objetivo: z.enum(OBJETIVOS).default("nao_sei"),
+    tom: z.enum(TONS).default("natural"),
     contexto: z.string().max(1_000).default(""),
   })
   .refine((p) => p.imagens.length > 0 || p.conversaTexto.trim().length > 0, {

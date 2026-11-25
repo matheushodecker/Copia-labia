@@ -46,7 +46,17 @@
       </section>
 
       <section class="passo">
-        <h2><span class="num">3</span> Algum contexto? <small>(opcional)</small></h2>
+        <h2><span class="num">3</span> Que tom você quer?</h2>
+        <div class="chips" role="radiogroup" aria-label="Tom">
+          <label class="chip"><input type="radio" name="tom" value="natural" checked> Natural</label>
+          <label class="chip"><input type="radio" name="tom" value="entrelinhas"> Flerte nas entrelinhas</label>
+          <label class="chip"><input type="radio" name="tom" value="flerte"> Flerte</label>
+        </div>
+        <p id="dica-tom" class="dica-tom">Segue o clima da conversa, sem forçar.</p>
+      </section>
+
+      <section class="passo">
+        <h2><span class="num">4</span> Algum contexto? <small>(opcional)</small></h2>
         <textarea id="contexto" rows="3" maxlength="1000" placeholder="ex: a gente se conheceu na facul, ela curte rock, eu sou péssimo com emoji"></textarea>
       </section>
 
@@ -76,6 +86,10 @@
       <p id="seu-jeito" class="seu-jeito"></p>
 
       <h2 class="titulo-respostas">Escolhe seu nível de coragem</h2>
+      <div id="tom-linha" class="tom-linha" hidden>
+        <span id="tom-pill" class="tom-pill"></span>
+        <p id="sobre-tom"></p>
+      </div>
       <div id="respostas" class="respostas"></div>
 
       <article id="ponte" class="card ponte">

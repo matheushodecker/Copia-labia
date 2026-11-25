@@ -50,6 +50,7 @@ Pro tímido, "responder sozinho" piora o problema do encontro ao vivo (a distân
 |---|---|---|
 | Problema | Preguiça | Travamento |
 | Saída | Uma resposta pronta | Três respostas em **níveis de coragem**: 🐢 no casco, 👣 um passinho, 🔥 coragem |
+| Tom | Sempre no modo conquista | Você escolhe: natural, flerte nas entrelinhas (sutil e negável) ou flerte aberto. O app avisa se o clima não comporta e baixa a intensidade |
 | Voz | Genérica de conquistador | **Imita o jeito de escrever do usuário**, lido das mensagens dele no próprio print (kkk, emoji, tudo minúsculo…) |
 | Aprendizado | Nenhum | Cada resposta vem com um **"por quê"** de uma frase, pra pessoa aprender e depender menos |
 | Leitura da conversa | Não tem | **Termômetro do clima** com sinais concretos (pergunta de volta, emoji, quem puxa assunto), contra a mania de ler tudo como rejeição |

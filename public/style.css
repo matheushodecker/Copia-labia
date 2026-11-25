@@ -206,6 +206,17 @@ textarea:focus-visible, button:focus-visible, .chip:focus-within {
   color: var(--destaque-texto);
 }
 
+.dica-tom { color: var(--texto-suave); font-size: 0.88rem; margin: 10px 0 0; }
+
+.tom-linha { margin: -4px 4px 12px; display: grid; gap: 6px; }
+.tom-pill {
+  justify-self: start;
+  font-size: 0.8rem; font-weight: 600;
+  padding: 3px 10px; border-radius: 999px;
+  background: var(--destaque); color: var(--destaque-texto);
+}
+.tom-linha p { margin: 0; color: var(--texto-suave); font-size: 0.92rem; }
+
 .botao-principal, .botao-secundario {
   width: 100%;
   font: inherit; font-weight: 700; font-size: 1.05rem;

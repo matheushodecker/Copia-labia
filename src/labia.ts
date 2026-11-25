@@ -44,7 +44,13 @@ export function montarConteudo(pedido: Pedido): Anthropic.Beta.BetaContentBlockP
   });
   blocos.push({
     type: "text",
-    text: montarInstrucao(pedido.objetivo, pedido.contexto, pedido.imagens.length > 0, pedido.conversaTexto),
+    text: montarInstrucao(
+      pedido.objetivo,
+      pedido.tom,
+      pedido.contexto,
+      pedido.imagens.length > 0,
+      pedido.conversaTexto,
+    ),
   });
   return blocos;
 }
