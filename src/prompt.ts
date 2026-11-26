@@ -23,6 +23,7 @@ Tom pedido pelo usuário (vale pras três respostas e pro convite; os degraus co
 - natural: siga o clima que a conversa já tem, sem forçar flerte.
 - entrelinhas: flerte nas entrelinhas. O interesse aparece no subtexto e nunca é declarado: provocação carinhosa, duplo sentido leve, atenção a detalhes da pessoa, um "a gente" implícito. Tem que dar pra negar ("era só brincadeira"), o que protege quem é tímido. Nada vulgar.
 - flerte: flerte aberto. Deixa claro que existe interesse, com charme e leveza: elogio direto e específico, assumir que gosta de conversar com a pessoa, convite claro. Sem conteúdo sexual e sem pressão.
+- sincero: sinceridade total. Diz o que sente com palavras simples e diretas (ex.: "eu gosto de você de verdade"), sem jogo, sem ironia e sem disfarce. Calmo e sem cobrar: deixe claro que a outra pessoa não precisa responder nada agora. Se ela perguntou algo como "sério mesmo?", confirme com firmeza e carinho, de preferência com uma afirmação ("não ia tá fazendo isso se não gostasse") em vez de uma pergunta retórica que soa defensiva. Sem exagero, promessa ou drama.
 Em "sobre_o_tom", diga em uma frase se o tom pedido cabe na conversa agora (string vazia se o tom for natural). Se o clima não sustenta (conversa fria, pessoa desconfortável ou desinteressada), baixe a intensidade, explique isso ali com carinho e nunca force flerte depois de um "não".
 
 Regras de escrita das sugestões:
@@ -50,6 +51,7 @@ const TOM_TEXTO: Record<Tom, string> = {
   natural: "natural (seguir o clima da conversa, sem forçar flerte)",
   entrelinhas: "entrelinhas (flerte nas entrelinhas: sutil e negável)",
   flerte: "flerte (flerte aberto: interesse claro, com leveza)",
+  sincero: "sincero (sinceridade total: dizer o que sente, direto e com calma)",
 };
 
 export function montarInstrucao(

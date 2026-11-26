@@ -104,8 +104,39 @@ const FLERTE: Leitura = {
   respira: "Mostrar interesse não é se expor demais. Se ela não entrar no flerte, você ainda tem uma conversa boa.",
 };
 
+const SINCERO: Leitura = {
+  ...NATURAL,
+  sobre_o_tom:
+    "Dá pra ser sincero: ela tá engajada e curtindo o papo. Ainda é começo, então uma verdade leve cabe melhor que uma declaração gigante.",
+  respostas: [
+    {
+      nivel: "casco",
+      texto: "kkk [o que você faz]. e falando sério, essa conversa foi a melhor parte do meu dia",
+      por_que: "Uma verdade pequena e concreta. Mostra o que você sente sem colocar peso nenhum nela.",
+    },
+    {
+      nivel: "passinho",
+      texto: "kkk [o que você faz]. na real, eu adoro conversar com vc. de verdade",
+      por_que: "Diz com todas as letras, sem ironia pra se esconder atrás. Simples assim já é muito.",
+    },
+    {
+      nivel: "coragem",
+      texto:
+        "kkk [o que você faz]. e vou falar a verdade: tô gostando muito de você. não precisa responder nada sobre isso agora, só não queria esconder",
+      por_que: "Declara o que sente e tira a pressão dela na mesma mensagem. É sincero sem cobrar nada.",
+    },
+  ],
+  ponte_pro_encontro: {
+    momento: "agora",
+    dica: "Depois de uma verdade dessas, um convite simples fecha bem: mostra que é sério sem cobrar resposta.",
+    convite: "e se vc topar, queria muito ir nesse festival com vc. sem pressão nenhuma",
+  },
+  respira: "Falar a verdade com calma não é se expor demais. A resposta dela não muda o fato de que foi coragem sua.",
+};
+
 export const LEITURAS_DEMO: Record<Tom, Leitura> = {
   natural: NATURAL,
   entrelinhas: ENTRELINHAS,
   flerte: FLERTE,
+  sincero: SINCERO,
 };

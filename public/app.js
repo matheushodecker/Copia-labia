@@ -27,6 +27,7 @@ const TONS = {
   natural: { nome: "natural", dica: "Segue o clima da conversa, sem forçar." },
   entrelinhas: { nome: "flerte nas entrelinhas", dica: "O interesse fica no subtexto. Se não colar, dá pra dizer que era brincadeira." },
   flerte: { nome: "flerte", dica: "Deixa claro que você tá a fim, com leveza e sem pressão." },
+  sincero: { nome: "sinceridade total", dica: "Fala o que você sente com palavras simples, sem jogo e sem cobrar resposta." },
 };
 
 const MENSAGENS_CARREGANDO = [

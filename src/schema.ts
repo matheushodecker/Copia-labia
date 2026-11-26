@@ -9,7 +9,7 @@ export const NIVEIS = ["casco", "passinho", "coragem"] as const;
 export const TEMPERATURAS = ["gelado", "morno", "quente", "pegando_fogo"] as const;
 export const MOMENTOS = ["agora", "em_breve", "ainda_nao"] as const;
 export const OBJETIVOS = ["continuar", "chamar_pra_sair", "reviver", "nao_sei"] as const;
-export const TONS = ["natural", "entrelinhas", "flerte"] as const;
+export const TONS = ["natural", "entrelinhas", "flerte", "sincero"] as const;
 
 export type Objetivo = (typeof OBJETIVOS)[number];
 export type Tom = (typeof TONS)[number];
